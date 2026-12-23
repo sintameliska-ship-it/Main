@@ -1,0 +1,53 @@
+if(h===''h==='24'h==='24/7'||h==='24 JAM')return true;
+    var parts=h.split('-');
+    if(parts.length!==2)return true;
+    var a=mins(parts[0].trim()),b=mins(parts[1].trim()),n=nowIn(tz);
+    if(isNaN(a)||isNaN(b))return true;
+    return a<=b?(n>=a&&n<=b):(n>=a||n<=b);
+  }
+  var btn=document.getElementById('btnChat');
+  if(!btn)return;
+  btn.onclick=function(){
+    
+    openPage(LC_LABEL,'');
+    var body=$('pageBody');
+    body.innerHTML='';
+    var on=isOnline(LC_HOURS,LC_TZ);
+    var card=el('div','lc-card');
+    var top=el('div','lc-top');
+    top.appendChild(el('span','lc-dot'+(on?' on':'')));
+    top.appendChild(el('span','lc-state',on?'ONLINE':'OFFLINE'));
+    card.appendChild(top);
+    card.appendChild(el('div','lc-title',LC_LABEL));
+    card.appendChild(el('div','lc-hours','Jam operasional: '+LC_HOURS+' ('+LC_TZ+')'));
+    if(LC_URL){
+      var go=el('button','lc-go',on?'MULAI CHAT':'TINGGALKAN PESAN');
+      go.onclick=function(){window.open(LC_URL,'_blank','noopener')};
+      card.appendChild(go);
+      card.appendChild(el('div','lc-note',on?'Agen kami siap membantu Anda sekarang.':'Di luar jam operasional, pesan Anda tetap kami balas saat online.'));
+    }else{
+      card.appendChild(el('div','lc-note','Link live chat belum diatur.'));
+    }
+    body.appendChild(card);
+  };
+})();
+
+;
+
+
+;
+
+(function(){
+  function openChat(){
+    if(window.LiveChatWidget&&typeof window.LiveChatWidget.call==='function'){try{window.LiveChatWidget.call('maximize');return true}catch(e){}}
+    
+    return false;
+  }
+  var m=document.getElementById('lcMini');
+  if(m)m.onclick=function(){if(!openChat()){var b=document.getElementById('btnChat');if(b&&b.onclick)b.onclick()}};
+})();
+
+;
+(function(){var NS='http://www.w3.org/2000/svg';var P={slot:'M4 6h16v12H4zM9 6v12M15 6v12M6.5 12h.01M12 12h.01M17.5 12h.01',casino:'M5 5h9a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2zM9.5 9l2 2 2-2-2-2z',togel:'M4 4h16v16H4zM8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01',sports:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 3v18M3 12h18',fish:'M3 12c4-5 9-5 12 0-3 5-8 5-12 0zM15 12l6-4v8z',def:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'};function pick(t){t=(t||'').toUpperCase();if(t.indexOf('SLOT')>=0)return P.slot;if(t.indexOf('CASINO')>=0)return P.casino;if(t.indexOf('TOGEL')>=0)return P.togel;if(t.indexOf('SPORT')>=0)return P.sports;if(t.indexOf('FISH')>=0)return P.fish;return P.def}function paint(){var ics=document.querySelectorAll('.pcard .ic');for(var i=0;i<ics.length;i++){var ic=ics[i];if(ic.getAttribute('data-ic')==='1')continue;var nm=ic.parentNode.querySelector('.nm');var s=document.createElementNS(NS,'svg');var s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 24 24');var p=document.createElementNS(NS,'path');p.setAttribute('d',pick(nm?nm.textContent:''));s.appendChild(p);ic.innerHTML='';ic.appendChild(s);ic.setAttribute('data-ic','1')}}paint();try{new MutationObserver(paint).observe(document.body,{childList:true,subtree:true})}catch(e){}setInterval(paint,1200);})();
+;
+(function(){var s=document.querySelector('.shell');if(!s)return;var a=[].slice.call(s.querySelectorAll('.hero-art'));if(a.length<2)return;var w=document.createElement('div');w.className='hero-slider';var t=document.createElement('div');t.className='hero-track';a[0].parentNode.insertBefore(w,a[0]);w.appendChild(t);for(var i=0;i<a.length;i++){a[i].classList.remove('hero-art2');t.appendChild(a[i])}var d=s.querySelector('.dots');if(d){d.innerHTML='';for(var j=0;j<a.length;j++){(function(k){var e=document.createElement('i');if(k===0)e.className='on';e.addEventListener('click',function(){go(k);start()});d.appendChild(e)})(j)}}var n=a.length,cur=0,timer=null;function go(i){cur=(i%n+n)%n;t.style.transform='translateX(-'+(cur*100)+'%)';if(d){var cs=d.children;for(var k=0;k<cs.length;k++){cs[k].className=k===cur?'on':''}}}var dur=[5100,6500];function start(){stop();timer=setTimeout(function(){go(cur+1);start()},dur[cur]||5100)}function
