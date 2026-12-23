@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="132" viewBox="0 0 520 132" role="img" aria-labelledby="title">
+  <title id="title">READYJP77</title>
+  <defs>
+    <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffdf8"/>
+      <stop offset=".34" stop-color="#fff7e8"/>
+      <stop offset=".68" stop-color="#b5c8cf"/>
+      <stop offset="1" stop-color="#f7fdff"/>
+    </linearGradient>
+    <linearGradient id="cyan" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2ffff"/>
+      <stop offset=".52" stop-color="#64d9f4"/>
+      <stop offset="1" stop-color="#9beaff"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#67d9f2"/>
+      <stop offset=".84" stop-color="#9beaff"/>
+      <stop offset=".93" stop-color="#d6bd82"/>
+      <stop offset="1" stop-color="#d6bd82"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <path d="M58 16 22 70h30l-9 46 52-67H64l15-33z" fill="url(#cyan)" filter="url(#glow)"/>
+  <text x="111" y="78" fill="url(#silver)" font-family="Arial,sans-serif" font-size="54" font-style="italic" font-weight="900" letter-spacing="1">READYJP77</text>
+  <path d="M114 94h304" stroke="url(#accent)" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <text x="116" y="116" fill="#dbeaf0" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="6">PREMIUM DIGITAL</text>
+</svg>
