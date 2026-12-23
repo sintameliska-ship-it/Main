@@ -1,0 +1,81 @@
+var box=$('cats');if(!box)return;
+    var existing=box.querySelectorAll('.cat-card');
+    if(existing.length){
+      CATS.forEach(function(c){
+        var b=box.querySelector('.cat-card[data-code="'+c[0]+'"]');
+        if(!b)return;
+        b.classList.add('category-card');
+        var icon=b.querySelector('.cat-icon-box');
+        if(!icon)return;
+        icon.innerHTML='';
+        var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+        svg.setAttribute('viewBox','0 0 64 48');
+        svg.setAttribute('aria-hidden','true');
+        svg.setAttribute('focusable','false');
+        var use=document.createElementNS('http://www.w3.org/2000/svg','use');
+        use.setAttribute('href','./category-icons.svg#'+c[2]);
+        svg.appendChild(use);
+        icon.appendChild(svg);
+      });
+      return;
+    }
+    if(box.getAttribute('data-cats')==='1')return;
+    box.setAttribute('data-cats','1');
+    box.innerHTML='';
+    CATS.forEach(function(c){
+      var b=el('div','pcard category-card');
+      b.setAttribute('data-code',c[0]);
+      b.setAttribute('data-title',c[1]);
+      b.setAttribute('role','button');
+      b.setAttribute('tabindex','0');
+      b.setAttribute('aria-label','Buka kategori '+c[1]);
+      var icon=el('div','ic');
+      var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      svg.setAttribute('viewBox','0 0 64 48');
+      svg.setAttribute('aria-hidden','true');
+      svg.setAttribute('focusable','false');
+      var use=document.createElementNS('http://www.w3.org/2000/svg','use');
+      use.setAttribute('href','./category-icons.svg#'+c[2]);
+      svg.appendChild(use);
+      icon.appendChild(svg);
+      b.appendChild(icon);
+      b.appendChild(el('div','nm',c[1]));
+      b.appendChild(el('div','st','BUKA'));
+      b.onclick=function(){catOpen(c[0],c[1])};
+      b.onkeydown=function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();this.click()}};
+      box.appendChild(b);
+    });
+  }
+  paintCats();
+  window.__catOpen=catOpen;
+  window.__catSel=function(el){var p=document.querySelectorAll('#cats .category-card');for(var i=0;i<p.length;i++)p[i].classList.remove('active');if(el)el.classList.add('active');catOpen(el.getAttribute('data-code'),el.getAttribute('data-title'))};
+  var categoryButtons=document.querySelectorAll('#cats .category-card');
+  for(var ci=0;ci<categoryButtons.length;ci++){
+    var category=categoryButtons[ci];
+    category.setAttribute('role','button');
+    category.setAttribute('tabindex','0');
+    category.setAttribute('aria-label','Buka kategori '+(category.getAttribute('data-title')||'game'));
+    category.addEventListener('keydown',function(ev){if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();this.click()}});
+  }
+  var dir=1;
+  setInterval(function(){
+    var b=$('cats');if(!b)return;
+    if(b.scrollWidth<=b.clientWidth+2)return;
+    b.scrollLeft+=dir*0.25;
+    if(b.scrollLeft+b.clientWidth>=b.scrollWidth-1)dir=-1;
+    if(b.scrollLeft<=0)dir=1;
+  },50);
+})();
+
+;
+
+(function(){
+  var LC_URL='https://text.at/6c680b93-5777-45a9-9ed6-d80d27e1d368';
+  var LC_LABEL='LIVE CHAT';
+  var LC_HOURS='24';
+  var LC_TZ='Asia/Jakarta';
+  function el(t,c,x){var d=document.createElement(t);if(c)d.className=c;if(x!==undefined)d.textContent=x;return d}
+  function nowIn(tz){try{var p=new Intl.DateTimeFormat('en-GB',{timeZone:tz||'Asia/Jakarta',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());var o={};p.forEach(function(x){o[x.type]=x.value});return Number(o.hour)*60+Number(o.minute)}catch(e){var d=new Date();return d.getHours()*60+d.getMinutes()}}
+  function mins(v){var p=String(v).split(':');if(p.length<2)p=String(v).split('.');return Number(p[0])*60+Number(p[1]||0)}
+  function isOnline(hours,tz){
+    var h=String(hours||'24').trim().toUpperCase();
